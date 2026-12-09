@@ -428,6 +428,10 @@
       }
 
 
+      [hidden] {
+        display: none !important;
+      }
+
       /* Preorder form */
       .order-form,
       .order-done {
@@ -526,6 +530,43 @@
         border-color: var(--xmas-green);
       }
       .form-error { color: var(--xmas-red); font-weight: 600; min-height: 1.4em; margin: 0 0 10px; }
+      .card-price {
+        display: inline-block;
+        margin-top: 12px !important;
+        padding: 4px 16px;
+        border-radius: 50px;
+        background: rgba(255, 255, 255, 0.75);
+        font-weight: 800;
+        font-size: 1.2rem !important;
+        opacity: 1 !important;
+      }
+      .qty-price { font-weight: 400; color: #636e72; margin-left: 6px; }
+      .role-choice {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: 10px 0 12px;
+      }
+      @media (max-width: 600px) { .role-choice { grid-template-columns: 1fr; } }
+      .role-option {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        padding: 14px 16px;
+        border: 2px solid #ddd;
+        border-radius: 18px;
+        cursor: pointer;
+        line-height: 1.4;
+      }
+      .role-option input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--xmas-green); }
+      .role-option:has(input:checked) { border-color: var(--xmas-green); background: #f1f9f4; }
+      .pickup-note {
+        background: #fff7e0;
+        border: 2px dashed var(--xmas-gold);
+        border-radius: 14px;
+        padding: 12px 16px;
+        margin: 0 0 10px;
+      }
       .order-form .btn,
       .order-done .btn {
         display: block;
@@ -648,14 +689,14 @@
           <div class="step">
             <h3>Step 3</h3>
             <p>
-              We deliver on <strong>Dec 15 &amp; 16</strong> and you <strong>pay in person</strong>.<br /><strong>(On-campus only)</strong>
+              Students pick up at <strong>CCSB 1.0608</strong>. Faculty &amp; staff get it delivered. Everyone <strong>pays in person</strong>.
             </p>
           </div>
         </div>
 
         <div class="delivery-alert">
-          📍 DELIVERY NOTICE: We deliver to on-campus locations ONLY. Please
-          make sure the recipient's desk or office is on campus.
+          📍 STUDENTS: pick up your order at CCSB 1.0608 (no student delivery).<br />
+          FACULTY &amp; STAFF: we deliver to your on-campus office.
         </div>
 
         <h2 class="section-title">The Flavors</h2>
@@ -666,32 +707,36 @@
 
         <div class="flavor-grid">
           <div class="flavor-card flavor-chocolate">
-            <svg viewBox="0 0 200 150" role="img" aria-label="Chocolate cluster">
+            <svg viewBox="0 0 200 150" role="img" aria-label="Milk chocolate cluster">
               <use href="#cluster" />
             </svg>
-            <h3>Chocolate</h3>
+            <h3>Milk Chocolate</h3>
             <p>The classic. Rich milk chocolate over crunchy cereal.</p>
-          </div>
-          <div class="flavor-card flavor-caramel">
-            <svg viewBox="0 0 200 150" role="img" aria-label="Caramel cluster">
-              <use href="#cluster" />
-            </svg>
-            <h3>Caramel</h3>
-            <p>Sweet, buttery, and golden.</p>
+            <p class="card-price">$3.50</p>
           </div>
           <div class="flavor-card flavor-white">
-            <svg viewBox="0 0 200 150" role="img" aria-label="White chocolate cluster">
+            <svg viewBox="0 0 200 150" role="img" aria-label="Vanilla chocolate cluster">
               <use href="#cluster" />
             </svg>
-            <h3>White Chocolate</h3>
-            <p>Creamy and smooth, like fresh snow.</p>
+            <h3>Vanilla Chocolate</h3>
+            <p>Creamy vanilla chocolate, white like fresh snow.</p>
+            <p class="card-price">$3.50</p>
           </div>
           <div class="flavor-card flavor-mint">
-            <svg viewBox="0 0 200 150" role="img" aria-label="Chocolate mint cluster">
+            <svg viewBox="0 0 200 150" role="img" aria-label="Mint chocolate cluster">
               <use href="#cluster" />
             </svg>
-            <h3>Chocolate Mint</h3>
-            <p>Dark chocolate with a cool peppermint finish.</p>
+            <h3>Mint Chocolate</h3>
+            <p>Chocolate with a cool peppermint finish.</p>
+            <p class="card-price">$4.00</p>
+          </div>
+          <div class="flavor-card flavor-caramel">
+            <svg viewBox="0 0 200 150" role="img" aria-label="Caramel chocolate cluster">
+              <use href="#cluster" />
+            </svg>
+            <h3>Caramel Chocolate</h3>
+            <p>Chocolate with sweet, buttery caramel.</p>
+            <p class="card-price">$4.00</p>
           </div>
         </div>
 
@@ -702,53 +747,68 @@
             We'll be delivering this week.
           </p>
           <p>
-            No payment now. You pay us <strong>in person when we deliver</strong>
+            No payment now. You pay us <strong>in person when you get your order</strong>
             (cash or Zelle).
           </p>
 
           <form id="order-form" class="order-form" novalidate>
             <h3 class="form-heading">1. How many bags?</h3>
-            <p class="price-note">$<span class="unit-price">3.00</span> per bag</p>
             <div class="qty-grid">
-              <div class="qty-row" data-flavor="Chocolate">
-                <span class="qty-name">🍫 Chocolate</span>
+              <div class="qty-row" data-flavor="Milk Chocolate" data-price="3.5">
+                <span class="qty-name">🍫 Milk Chocolate <span class="qty-price">$3.50</span></span>
                 <div class="stepper">
-                  <button type="button" class="step-btn" data-step="-1" aria-label="Remove one Chocolate">−</button>
-                  <input type="number" name="Chocolate" min="0" max="20" value="0" aria-label="Chocolate bags" />
-                  <button type="button" class="step-btn" data-step="1" aria-label="Add one Chocolate">+</button>
+                  <button type="button" class="step-btn" data-step="-1" aria-label="Remove one Milk Chocolate">−</button>
+                  <input type="number" name="Milk Chocolate" min="0" max="20" value="0" aria-label="Milk Chocolate bags" />
+                  <button type="button" class="step-btn" data-step="1" aria-label="Add one Milk Chocolate">+</button>
                 </div>
               </div>
-              <div class="qty-row" data-flavor="Caramel">
-                <span class="qty-name">🍯 Caramel</span>
+              <div class="qty-row" data-flavor="Vanilla Chocolate" data-price="3.5">
+                <span class="qty-name">❄️ Vanilla Chocolate <span class="qty-price">$3.50</span></span>
                 <div class="stepper">
-                  <button type="button" class="step-btn" data-step="-1" aria-label="Remove one Caramel">−</button>
-                  <input type="number" name="Caramel" min="0" max="20" value="0" aria-label="Caramel bags" />
-                  <button type="button" class="step-btn" data-step="1" aria-label="Add one Caramel">+</button>
+                  <button type="button" class="step-btn" data-step="-1" aria-label="Remove one Vanilla Chocolate">−</button>
+                  <input type="number" name="Vanilla Chocolate" min="0" max="20" value="0" aria-label="Vanilla Chocolate bags" />
+                  <button type="button" class="step-btn" data-step="1" aria-label="Add one Vanilla Chocolate">+</button>
                 </div>
               </div>
-              <div class="qty-row" data-flavor="White Chocolate">
-                <span class="qty-name">❄️ White Chocolate</span>
+              <div class="qty-row" data-flavor="Mint Chocolate" data-price="4.0">
+                <span class="qty-name">🌿 Mint Chocolate <span class="qty-price">$4.00</span></span>
                 <div class="stepper">
-                  <button type="button" class="step-btn" data-step="-1" aria-label="Remove one White Chocolate">−</button>
-                  <input type="number" name="White Chocolate" min="0" max="20" value="0" aria-label="White Chocolate bags" />
-                  <button type="button" class="step-btn" data-step="1" aria-label="Add one White Chocolate">+</button>
+                  <button type="button" class="step-btn" data-step="-1" aria-label="Remove one Mint Chocolate">−</button>
+                  <input type="number" name="Mint Chocolate" min="0" max="20" value="0" aria-label="Mint Chocolate bags" />
+                  <button type="button" class="step-btn" data-step="1" aria-label="Add one Mint Chocolate">+</button>
                 </div>
               </div>
-              <div class="qty-row" data-flavor="Chocolate Mint">
-                <span class="qty-name">🌿 Chocolate Mint</span>
+              <div class="qty-row" data-flavor="Caramel Chocolate" data-price="4.0">
+                <span class="qty-name">🍯 Caramel Chocolate <span class="qty-price">$4.00</span></span>
                 <div class="stepper">
-                  <button type="button" class="step-btn" data-step="-1" aria-label="Remove one Chocolate Mint">−</button>
-                  <input type="number" name="Chocolate Mint" min="0" max="20" value="0" aria-label="Chocolate Mint bags" />
-                  <button type="button" class="step-btn" data-step="1" aria-label="Add one Chocolate Mint">+</button>
+                  <button type="button" class="step-btn" data-step="-1" aria-label="Remove one Caramel Chocolate">−</button>
+                  <input type="number" name="Caramel Chocolate" min="0" max="20" value="0" aria-label="Caramel Chocolate bags" />
+                  <button type="button" class="step-btn" data-step="1" aria-label="Add one Caramel Chocolate">+</button>
                 </div>
               </div>
             </div>
             <div class="total-bar">
               <span><span id="bag-count">0</span> bags</span>
-              <span>Pay at delivery: <strong>$<span id="total">0.00</span></strong></span>
+              <span><span id="pay-when">Pay when you get it</span>: <strong>$<span id="total">0.00</span></strong></span>
             </div>
 
-            <h3 class="form-heading">2. Your info</h3>
+            <h3 class="form-heading">2. Who's ordering?</h3>
+            <div class="role-choice" role="radiogroup" aria-label="Who's ordering">
+              <label class="role-option">
+                <input type="radio" name="role" value="Student" required />
+                <span><strong>🎓 Student</strong><br />Pick up at CCSB 1.0608</span>
+              </label>
+              <label class="role-option">
+                <input type="radio" name="role" value="Faculty/Staff" />
+                <span><strong>🏫 Faculty / Staff</strong><br />We deliver to your office</span>
+              </label>
+            </div>
+            <p class="pickup-note" id="pickup-note" hidden>
+              📍 Students pick up their order at <strong>CCSB 1.0608</strong> and pay there.
+              We don't deliver student orders.
+            </p>
+
+            <h3 class="form-heading">3. Your info</h3>
             <div class="field-grid">
               <label>Full name *
                 <input type="text" name="name" autocomplete="name" required />
@@ -759,10 +819,10 @@
               <label>Phone *
                 <input type="tel" name="phone" autocomplete="tel" required />
               </label>
-              <label>Delivery building &amp; room *
-                <input type="text" name="location" placeholder="e.g. CCSB 1.0202" required />
+              <label id="location-field" hidden>Office building &amp; room *
+                <input type="text" name="location" placeholder="e.g. CCSB 1.0202" disabled />
               </label>
-              <label>Delivery day *
+              <label><span><span id="day-label">Delivery day</span> *</span>
                 <select name="day" required>
                   <option value="">Choose a day</option>
                   <option>Dec 15</option>
@@ -792,7 +852,7 @@
           <div class="order-done" id="order-done" hidden>
             <h3>🎄 Order received!</h3>
             <p id="done-summary"></p>
-            <p>We'll bring it to you on your delivery day. Have your payment ready!</p>
+            <p><span id="done-next"></span></p>
             <button type="button" class="btn" id="againBtn">Place another order</button>
           </div>
         </div>
@@ -865,11 +925,8 @@
       // ===== Preorder form =====
       // Google Apps Script web app that saves orders to the Sheet + emails codecore@utep.edu
       const ORDER_ENDPOINT = "https://script.google.com/macros/s/AKfycbw7O9RwY59GsvvT0teSLG-CesJZMhAHzemv-3fzht5KYvwCjnJVTIPEdQ4Vv51xktni9g/exec";
-      const PRICE_PER_BAG = 3.0; // TODO: set your price
-
-      document.querySelectorAll(".unit-price").forEach(
-        (el) => (el.textContent = PRICE_PER_BAG.toFixed(2)),
-      );
+      // Prices live on each .qty-row as data-price
+      const PICKUP_ROOM = "CCSB 1.0608";
 
       const form = document.getElementById("order-form");
       const qtyInputs = form.querySelectorAll(".qty-row input");
@@ -882,13 +939,45 @@
         input.value = v;
       }
 
-      function updateTotal() {
+      function getTotals() {
         let bags = 0;
-        qtyInputs.forEach((i) => (bags += parseInt(i.value, 10) || 0));
+        let total = 0;
+        qtyInputs.forEach((i) => {
+          const n = parseInt(i.value, 10) || 0;
+          bags += n;
+          total += n * Number(i.closest(".qty-row").dataset.price);
+        });
+        return { bags, total };
+      }
+
+      function updateTotal() {
+        const { bags, total } = getTotals();
         document.getElementById("bag-count").textContent = bags;
-        document.getElementById("total").textContent = (bags * PRICE_PER_BAG).toFixed(2);
+        document.getElementById("total").textContent = total.toFixed(2);
         return bags;
       }
+
+      // Students pick up; faculty/staff get delivery
+      function updateRole() {
+        const role = form.querySelector('input[name="role"]:checked')?.value;
+        const isStudent = role === "Student";
+        const isStaff = role === "Faculty/Staff";
+        const locField = document.getElementById("location-field");
+        const locInput = locField.querySelector("input");
+        locField.hidden = !isStaff;
+        locInput.disabled = !isStaff;
+        locInput.required = isStaff;
+        document.getElementById("pickup-note").hidden = !isStudent;
+        document.getElementById("day-label").textContent = isStudent ? "Pickup day" : "Delivery day";
+        document.getElementById("pay-when").textContent = isStudent
+          ? "Pay at pickup"
+          : isStaff
+            ? "Pay at delivery"
+            : "Pay when you get it";
+      }
+      form.querySelectorAll('input[name="role"]').forEach((r) =>
+        r.addEventListener("change", updateRole),
+      );
 
       form.querySelectorAll(".step-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -913,9 +1002,15 @@
           errorEl.textContent = "Add at least one bag to your order.";
           return;
         }
-        const missing = [...form.querySelectorAll("[required]")].find(
-          (el) => !el.value.trim() || !el.checkValidity(),
-        );
+        const role = form.querySelector('input[name="role"]:checked')?.value;
+        if (!role) {
+          errorEl.textContent = "Tell us if you're a student or faculty/staff.";
+          form.querySelector('input[name="role"]').focus();
+          return;
+        }
+        const missing = [...form.querySelectorAll("[required]:not(:disabled)")]
+          .filter((el) => el.type !== "radio")
+          .find((el) => !el.value.trim() || !el.checkValidity());
         if (missing) {
           errorEl.textContent = "Please fill in all required fields (*) with valid info.";
           missing.focus();
@@ -927,7 +1022,10 @@
           .filter((i) => parseInt(i.value, 10) > 0)
           .map((i) => `${i.value} ${i.name}`)
           .join(", ");
-        const total = (bags * PRICE_PER_BAG).toFixed(2);
+        const total = getTotals().total.toFixed(2);
+        const isStudent = role === "Student";
+        data.set("fulfillment", isStudent ? "Pickup" : "Delivery");
+        if (isStudent) data.set("location", "Pickup at " + PICKUP_ROOM);
         data.append("bags", bags);
         data.append("total", total);
         data.append("items", items);
@@ -946,7 +1044,10 @@
             body: new URLSearchParams(data),
           });
           document.getElementById("done-summary").innerHTML =
-            `<strong>${items}</strong><br>Total to pay at delivery: <strong>$${total}</strong>`;
+            `<strong>${items}</strong><br>Total to pay: <strong>$${total}</strong>`;
+          document.getElementById("done-next").textContent = isStudent
+            ? `Pick up your order at ${PICKUP_ROOM} on ${data.get("day")} and pay there.`
+            : `We'll deliver it to ${data.get("location")} on ${data.get("day")}. Have your payment ready!`;
           form.hidden = true;
           document.getElementById("order-done").hidden = false;
           document.getElementById("order").scrollIntoView({ behavior: "smooth" });
@@ -963,6 +1064,7 @@
       document.getElementById("againBtn").addEventListener("click", () => {
         form.reset();
         updateTotal();
+        updateRole();
         form.hidden = false;
         document.getElementById("order-done").hidden = true;
       });
