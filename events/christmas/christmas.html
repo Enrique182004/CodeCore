@@ -441,7 +441,8 @@
         font-size: 1.05rem;
         text-align: left;
       }
-      #form-wrapper iframe { height: 1400px; }
+      #form-wrapper iframe { height: 2000px; }
+      .form-link { display: block; margin-top: 14px; color: white; font-weight: 600; }
 
       [hidden] {
         display: none !important;
@@ -810,11 +811,12 @@
             <div>🍫 Milk &amp; Vanilla <strong>$3.50</strong> · Mint &amp; Caramel <strong>$4.00</strong></div>
           </div>
           <button onclick="toggleForm()" class="btn" id="orderBtn">Open Order Form</button>
+          <a class="form-link" id="form-link" href="https://forms.gle/d2nWE6HWH57z5bFq9" target="_blank" rel="noopener">Or open the form in a new tab ↗</a>
           <div id="form-wrapper">
             <iframe
               id="order-iframe"
               title="Christmas Crunch order form"
-              data-src="https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform?embedded=true"
+              data-src="https://docs.google.com/forms/d/e/1FAIpQLScyLSBrvs_Umk4FjjxNnvflUI9ZVsVXFlANkjtIB_sUONfJ3Q/viewform?embedded=true"
               >Loading…</iframe
             >
           </div>
@@ -857,6 +859,7 @@
         document.getElementById("countdown-label").textContent = "Preorders are closed";
         document.getElementById("orderBtn").hidden = true;
         document.getElementById("form-wrapper").hidden = true;
+        document.getElementById("form-link").hidden = true;
         document.getElementById("closed-note").hidden = false;
         ["days", "hours", "minutes", "seconds"].forEach(
           (id) => (document.getElementById(id).innerText = 0),
