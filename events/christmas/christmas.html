@@ -430,6 +430,19 @@
       }
 
 
+      .order-info {
+        display: grid;
+        gap: 8px;
+        max-width: 560px;
+        margin: 0 auto 28px;
+        padding: 18px 20px;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 20px;
+        font-size: 1.05rem;
+        text-align: left;
+      }
+      #form-wrapper iframe { height: 1400px; }
+
       [hidden] {
         display: none !important;
       }
@@ -724,7 +737,7 @@
           </div>
           <div class="step">
             <h3>Step 2</h3>
-            <p>We make everything fresh on <strong>Saturday</strong>. No payment yet!</p>
+            <p>Fill out the order form. We make everything fresh on <strong>Saturday</strong>. No payment yet!</p>
           </div>
           <div class="step">
             <h3>Step 3</h3>
@@ -791,109 +804,19 @@
             (cash or Zelle).
           </p>
 
-          <form id="order-form" class="order-form" novalidate>
-            <h3 class="form-heading">1. How many bags?</h3>
-            <div class="qty-grid">
-              <div class="qty-row" data-flavor="Milk Chocolate" data-price="3.5">
-                <span class="qty-name">🍫 Milk Chocolate <span class="qty-price">$3.50</span></span>
-                <div class="stepper">
-                  <button type="button" class="step-btn" data-step="-1" aria-label="Remove one Milk Chocolate">−</button>
-                  <input type="number" name="Milk Chocolate" min="0" max="20" value="0" aria-label="Milk Chocolate bags" />
-                  <button type="button" class="step-btn" data-step="1" aria-label="Add one Milk Chocolate">+</button>
-                </div>
-              </div>
-              <div class="qty-row" data-flavor="Vanilla Chocolate" data-price="3.5">
-                <span class="qty-name">❄️ Vanilla Chocolate <span class="qty-price">$3.50</span></span>
-                <div class="stepper">
-                  <button type="button" class="step-btn" data-step="-1" aria-label="Remove one Vanilla Chocolate">−</button>
-                  <input type="number" name="Vanilla Chocolate" min="0" max="20" value="0" aria-label="Vanilla Chocolate bags" />
-                  <button type="button" class="step-btn" data-step="1" aria-label="Add one Vanilla Chocolate">+</button>
-                </div>
-              </div>
-              <div class="qty-row" data-flavor="Mint Chocolate" data-price="4.0">
-                <span class="qty-name">🌿 Mint Chocolate <span class="qty-price">$4.00</span></span>
-                <div class="stepper">
-                  <button type="button" class="step-btn" data-step="-1" aria-label="Remove one Mint Chocolate">−</button>
-                  <input type="number" name="Mint Chocolate" min="0" max="20" value="0" aria-label="Mint Chocolate bags" />
-                  <button type="button" class="step-btn" data-step="1" aria-label="Add one Mint Chocolate">+</button>
-                </div>
-              </div>
-              <div class="qty-row" data-flavor="Caramel Chocolate" data-price="4.0">
-                <span class="qty-name">🍯 Caramel Chocolate <span class="qty-price">$4.00</span></span>
-                <div class="stepper">
-                  <button type="button" class="step-btn" data-step="-1" aria-label="Remove one Caramel Chocolate">−</button>
-                  <input type="number" name="Caramel Chocolate" min="0" max="20" value="0" aria-label="Caramel Chocolate bags" />
-                  <button type="button" class="step-btn" data-step="1" aria-label="Add one Caramel Chocolate">+</button>
-                </div>
-              </div>
-            </div>
-            <div class="total-bar">
-              <span><span id="bag-count">0</span> bags</span>
-              <span><span id="pay-when">Pay when you get it</span>: <strong>$<span id="total">0.00</span></strong></span>
-            </div>
-
-            <h3 class="form-heading">2. Who's ordering?</h3>
-            <div class="role-choice" role="radiogroup" aria-label="Who's ordering">
-              <label class="role-option">
-                <input type="radio" name="role" value="Student" required />
-                <span><strong>🎓 Student</strong><br />Pick up at CCSB 1.0608</span>
-              </label>
-              <label class="role-option">
-                <input type="radio" name="role" value="Faculty/Staff" />
-                <span><strong>🏫 Faculty / Staff</strong><br />We deliver to your office</span>
-              </label>
-            </div>
-            <p class="pickup-note" id="pickup-note" hidden>
-              📍 Students pick up their order at <strong>CCSB 1.0608</strong> and pay there.
-              We don't deliver student orders.
-            </p>
-
-            <h3 class="form-heading">3. Your info</h3>
-            <div class="field-grid">
-              <label>Full name *
-                <input type="text" name="name" autocomplete="name" required />
-              </label>
-              <label>Email *
-                <input type="email" name="email" autocomplete="email" required />
-              </label>
-              <label>Phone *
-                <input type="tel" name="phone" autocomplete="tel" required />
-              </label>
-              <label id="location-field" hidden>Office building &amp; room *
-                <input type="text" name="location" placeholder="e.g. CCSB 1.0202" disabled />
-              </label>
-              <label><span><span id="day-label">Delivery day</span> *</span>
-                <select name="day" required>
-                  <option value="">Choose a day</option>
-                  <option>Dec 15</option>
-                  <option>Dec 16</option>
-                  <option>Either day</option>
-                </select>
-              </label>
-              <label>Payment method *
-                <select name="payment" required>
-                  <option value="">How will you pay?</option>
-                  <option>Cash</option>
-                  <option>Zelle</option>
-                </select>
-              </label>
-              <label class="full">Is it a gift? Recipient's name (optional)
-                <input type="text" name="recipient" />
-              </label>
-              <label class="full">Note (optional)
-                <textarea name="note" rows="3" placeholder="Holiday message, allergies, best time to find you..."></textarea>
-              </label>
-            </div>
-
-            <p class="form-error" id="form-error" role="alert"></p>
-            <button type="submit" class="btn" id="submitBtn">Place Preorder</button>
-          </form>
-
-          <div class="order-done" id="order-done" hidden>
-            <h3>🎄 Order received!</h3>
-            <p id="done-summary"></p>
-            <p><span id="done-next"></span></p>
-            <button type="button" class="btn" id="againBtn">Place another order</button>
+          <div class="order-info">
+            <div>🎓 <strong>Students:</strong> pick up &amp; pay at <strong>CCSB 1.0608</strong></div>
+            <div>🏫 <strong>Faculty &amp; staff:</strong> we deliver to your office</div>
+            <div>🍫 Milk &amp; Vanilla <strong>$3.50</strong> · Mint &amp; Caramel <strong>$4.00</strong></div>
+          </div>
+          <button onclick="toggleForm()" class="btn" id="orderBtn">Open Order Form</button>
+          <div id="form-wrapper">
+            <iframe
+              id="order-iframe"
+              title="Christmas Crunch order form"
+              data-src="https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform?embedded=true"
+              >Loading…</iframe
+            >
           </div>
         </div>
       </div>
@@ -932,7 +855,8 @@
       const countdownDate = new Date("December 11, 2026 23:59:59").getTime();
       function closePreorders() {
         document.getElementById("countdown-label").textContent = "Preorders are closed";
-        document.getElementById("order-form").hidden = true;
+        document.getElementById("orderBtn").hidden = true;
+        document.getElementById("form-wrapper").hidden = true;
         document.getElementById("closed-note").hidden = false;
         ["days", "hours", "minutes", "seconds"].forEach(
           (id) => (document.getElementById(id).innerText = 0),
@@ -962,152 +886,18 @@
       setInterval(updateTimer, 1000);
       updateTimer();
 
-      // ===== Preorder form =====
-      // Google Apps Script web app that saves orders to the Sheet + emails codecore@utep.edu
-      const ORDER_ENDPOINT = "https://script.google.com/macros/s/AKfycbw7O9RwY59GsvvT0teSLG-CesJZMhAHzemv-3fzht5KYvwCjnJVTIPEdQ4Vv51xktni9g/exec";
-      // Prices live on each .qty-row as data-price
-      const PICKUP_ROOM = "CCSB 1.0608";
-
-      const form = document.getElementById("order-form");
-      const qtyInputs = form.querySelectorAll(".qty-row input");
-      const errorEl = document.getElementById("form-error");
-
-      function clampQty(input) {
-        let v = parseInt(input.value, 10);
-        if (isNaN(v) || v < 0) v = 0;
-        if (v > 20) v = 20;
-        input.value = v;
-      }
-
-      function getTotals() {
-        let bags = 0;
-        let total = 0;
-        qtyInputs.forEach((i) => {
-          const n = parseInt(i.value, 10) || 0;
-          bags += n;
-          total += n * Number(i.closest(".qty-row").dataset.price);
-        });
-        return { bags, total };
-      }
-
-      function updateTotal() {
-        const { bags, total } = getTotals();
-        document.getElementById("bag-count").textContent = bags;
-        document.getElementById("total").textContent = total.toFixed(2);
-        return bags;
-      }
-
-      // Students pick up; faculty/staff get delivery
-      function updateRole() {
-        const role = form.querySelector('input[name="role"]:checked')?.value;
-        const isStudent = role === "Student";
-        const isStaff = role === "Faculty/Staff";
-        const locField = document.getElementById("location-field");
-        const locInput = locField.querySelector("input");
-        locField.hidden = !isStaff;
-        locInput.disabled = !isStaff;
-        locInput.required = isStaff;
-        document.getElementById("pickup-note").hidden = !isStudent;
-        document.getElementById("day-label").textContent = isStudent ? "Pickup day" : "Delivery day";
-        document.getElementById("pay-when").textContent = isStudent
-          ? "Pay at pickup"
-          : isStaff
-            ? "Pay at delivery"
-            : "Pay when you get it";
-      }
-      form.querySelectorAll('input[name="role"]').forEach((r) =>
-        r.addEventListener("change", updateRole),
-      );
-
-      form.querySelectorAll(".step-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const input = btn.parentElement.querySelector("input");
-          input.value = (parseInt(input.value, 10) || 0) + Number(btn.dataset.step);
-          clampQty(input);
-          updateTotal();
-        });
-      });
-      qtyInputs.forEach((i) =>
-        i.addEventListener("input", () => {
-          clampQty(i);
-          updateTotal();
-        }),
-      );
-
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        errorEl.textContent = "";
-        const bags = updateTotal();
-        if (bags === 0) {
-          errorEl.textContent = "Add at least one bag to your order.";
-          return;
+      function toggleForm() {
+        const wrapper = document.getElementById("form-wrapper");
+        const btn = document.getElementById("orderBtn");
+        const iframe = document.getElementById("order-iframe");
+        if (!iframe.src) iframe.src = iframe.dataset.src; // load the form on first open
+        const isOpen = wrapper.style.display === "block";
+        wrapper.style.display = isOpen ? "none" : "block";
+        btn.textContent = isOpen ? "Open Order Form" : "Close Order Form";
+        if (!isOpen) {
+          setTimeout(() => wrapper.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
         }
-        const role = form.querySelector('input[name="role"]:checked')?.value;
-        if (!role) {
-          errorEl.textContent = "Tell us if you're a student or faculty/staff.";
-          form.querySelector('input[name="role"]').focus();
-          return;
-        }
-        const missing = [...form.querySelectorAll("[required]:not(:disabled)")]
-          .filter((el) => el.type !== "radio")
-          .find((el) => !el.value.trim() || !el.checkValidity());
-        if (missing) {
-          errorEl.textContent = "Please fill in all required fields (*) with valid info.";
-          missing.focus();
-          return;
-        }
-
-        const data = new FormData(form);
-        const items = [...qtyInputs]
-          .filter((i) => parseInt(i.value, 10) > 0)
-          .map((i) => `${i.value} ${i.name}`)
-          .join(", ");
-        const total = getTotals().total.toFixed(2);
-        const isStudent = role === "Student";
-        data.set("fulfillment", isStudent ? "Pickup" : "Delivery");
-        if (isStudent) data.set("location", "Pickup at " + PICKUP_ROOM);
-        data.append("bags", bags);
-        data.append("total", total);
-        data.append("items", items);
-        data.append("submitted", new Date().toLocaleString());
-
-        const submitBtn = document.getElementById("submitBtn");
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Sending...";
-        try {
-          if (ORDER_ENDPOINT.startsWith("PASTE")) {
-            throw new Error("Order endpoint not set up yet.");
-          }
-          await fetch(ORDER_ENDPOINT, {
-            method: "POST",
-            mode: "no-cors",
-            body: new URLSearchParams(data),
-          });
-          document.getElementById("done-summary").innerHTML =
-            `<strong>${items}</strong><br>Total to pay: <strong>$${total}</strong>`;
-          document.getElementById("done-next").textContent = isStudent
-            ? `Pick up your order at ${PICKUP_ROOM} on ${data.get("day")} and pay there.`
-            : `We'll deliver it to ${data.get("location")} on ${data.get("day")}. Have your payment ready!`;
-          form.hidden = true;
-          document.getElementById("order-done").hidden = false;
-          document.getElementById("order").scrollIntoView({ behavior: "smooth" });
-        } catch (err) {
-          errorEl.textContent =
-            "Sorry, we couldn't send your order. Please try again or message CodeCore.";
-          console.error(err);
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Place Preorder";
-        }
-      });
-
-      document.getElementById("againBtn").addEventListener("click", () => {
-        form.reset();
-        updateTotal();
-        updateRole();
-        form.hidden = false;
-        document.getElementById("order-done").hidden = true;
-      });
+      }
     </script>
   </body>
 </html>
